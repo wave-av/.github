@@ -3,9 +3,10 @@
 #
 # gitleaks catches FORMATTED secrets (API keys, tokens, private keys). This script
 # catches the WAVE-specific things gitleaks does NOT: live billing identifiers,
-# infra account IDs, hardcoded developer paths, private-repo names, and committed
-# dotenv files. It is intentionally conservative (low false-positive) so it can be
-# a BLOCKING merge gate on public repos.
+# infra account IDs, Doppler service/CLI/audit tokens (gitleaks 8.30.1 only
+# matches personal `dp.pt.` tokens), hardcoded developer paths, private-repo
+# names, and committed dotenv files. It is intentionally conservative (low
+# false-positive) so it can be a BLOCKING merge gate on public repos.
 #
 # Scope: scans the working tree (the state being merged). Run AFTER checkout.
 # Exits non-zero on any BLOCK violation. Allowlist a specific line with an inline
@@ -110,6 +111,12 @@ if [[ -n "${GUARD_PRIVATE_REPOS:-}" ]]; then
 fi
 
 # --- Credential formats gitleaks may miss in-context -------------------------
+# gitleaks 8.30.1 doppler-api-token is only dp.pt. (personal). Service, CLI,
+# service-account, SCIM, and audit tokens are documented TODO in that rule.
+# A bare dp.st. / dp.sa. value is not a generic-api-key hit either; the WAVE
+# placeholder allowlist also drops assignment forms whose config slug is
+# `dev` or `test`.
+check BLOCK doppler-token    'dp\.(?:said|scim|audit|pt|ct|sa)\.[A-Za-z0-9]{40,44}|dp\.st\.(?:[a-z0-9_-]{2,35}\.)?[A-Za-z0-9]{40,44}'  'Doppler service/CLI/audit token — CI secret-injection credential'
 check BLOCK anthropic-key    'sk-ant-(api|admin)[0-9]{2}-[A-Za-z0-9_-]{20,}'      'Real Anthropic API/admin key'
 check BLOCK github-pat       'github_pat_[A-Za-z0-9_]{30,}'                       'GitHub fine-grained PAT'
 check BLOCK supabase-pat     'sbp_[a-f0-9]{40}'                                   'Supabase personal access token'
