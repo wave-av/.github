@@ -110,9 +110,14 @@ if [[ -n "${GUARD_PRIVATE_REPOS:-}" ]]; then
 fi
 
 # --- Credential formats gitleaks may miss in-context -------------------------
+# gitleaks 8.30.1 has no sb_secret_ rule. Its jwt rule only covers legacy
+# HS256 service_role JWTs (eyJ…). A bare sb_secret_ JS/JSON value is not a
+# generic-api-key hit either. Do not match sb_publishable_ (documented as
+# safe to expose) or a docs-only prefix.
 check BLOCK anthropic-key    'sk-ant-(api|admin)[0-9]{2}-[A-Za-z0-9_-]{20,}'      'Real Anthropic API/admin key'
 check BLOCK github-pat       'github_pat_[A-Za-z0-9_]{30,}'                       'GitHub fine-grained PAT'
 check BLOCK supabase-pat     'sbp_[a-f0-9]{40}'                                   'Supabase personal access token'
+check BLOCK supabase-secret  'sb_secret_[A-Za-z0-9_-]{22}_[A-Za-z0-9_-]{8}'       'Supabase secret API key — bypasses RLS, never publish'
 check BLOCK aws-akid         'AKIA[0-9A-Z]{16}'                                   'AWS access key ID'
 check BLOCK private-key      '-----BEGIN [A-Z ]*PRIVATE KEY-----'                 'Embedded private key material'
 
