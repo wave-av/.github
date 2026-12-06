@@ -2,10 +2,12 @@
 # WAVE public-repo content policy — the trade-secret / internal-leak gate.
 #
 # gitleaks catches FORMATTED secrets (API keys, tokens, private keys). This script
-# catches the WAVE-specific things gitleaks does NOT: live billing identifiers,
-# infra account IDs, hardcoded developer paths, private-repo names, and committed
-# dotenv files. It is intentionally conservative (low false-positive) so it can be
-# a BLOCKING merge gate on public repos.
+# catches the WAVE-specific things gitleaks does NOT: live billing identifiers
+# (including Stripe webhook signing secrets that gitleaks 8.30.1 has no rule
+# for unless a generic "secret"/"key" keyword sits nearby), infra account IDs,
+# hardcoded developer paths, private-repo names, and committed dotenv files.
+# It is intentionally conservative (low false-positive) so it can be a
+# BLOCKING merge gate on public repos.
 #
 # Scope: scans the working tree (the state being merged). Run AFTER checkout.
 # Exits non-zero on any BLOCK violation. Allowlist a specific line with an inline
@@ -76,6 +78,9 @@ check() {
 # --- Financial / billing identifiers -----------------------------------------
 check BLOCK stripe-account   'acct_[A-Za-z0-9]{16,}'                              'Live Stripe account ID — financial infra, never publish'
 check BLOCK stripe-live-key  '(sk|rk)_live_[A-Za-z0-9]{16,}'                      'Live Stripe secret/restricted key'
+# gitleaks 8.30.1 stripe-access-token covers only sk_/rk_. A bare whsec_ value
+# (JSON "signing", a JS literal) is not a generic-api-key hit either.
+check BLOCK stripe-whsec     'whsec_[A-Za-z0-9+_/=-]{16,}'                        'Live Stripe webhook signing secret — forging billing events'
 check WARN  stripe-object    '(cus|sub|price|prod)_[A-Za-z0-9]{14,}'             'Stripe object ID — verify it is an EXAMPLE, not a real account object'
 
 # --- Infrastructure identifiers ----------------------------------------------
