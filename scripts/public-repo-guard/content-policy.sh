@@ -110,9 +110,14 @@ if [[ -n "${GUARD_PRIVATE_REPOS:-}" ]]; then
 fi
 
 # --- Credential formats gitleaks may miss in-context -------------------------
+# gitleaks 8.30.1 has no tskey rule. generic-api-key also misses bare JS/JSON
+# and often assignment forms (structured prefix fails the entropy filter).
+# WAVE already BLOCKs Tailscale CGNAT IPs above; these prefixes join/admin the
+# same tailnet. Docs that only mention tskey-auth- / tskey-api- must stay OK.
 check BLOCK anthropic-key    'sk-ant-(api|admin)[0-9]{2}-[A-Za-z0-9_-]{20,}'      'Real Anthropic API/admin key'
 check BLOCK github-pat       'github_pat_[A-Za-z0-9_]{30,}'                       'GitHub fine-grained PAT'
 check BLOCK supabase-pat     'sbp_[a-f0-9]{40}'                                   'Supabase personal access token'
+check BLOCK tailscale-key    'tskey-(auth|api|client)-[A-Za-z0-9]+-[A-Za-z0-9]+'  'Tailscale auth/API/client key — joins or administers the tailnet, never publish'
 check BLOCK aws-akid         'AKIA[0-9A-Z]{16}'                                   'AWS access key ID'
 check BLOCK private-key      '-----BEGIN [A-Z ]*PRIVATE KEY-----'                 'Embedded private key material'
 
