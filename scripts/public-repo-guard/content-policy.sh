@@ -110,9 +110,16 @@ if [[ -n "${GUARD_PRIVATE_REPOS:-}" ]]; then
 fi
 
 # --- Credential formats gitleaks may miss in-context -------------------------
+# gitleaks 8.30.1 has no Buildkite rule. generic-api-key only fires when a
+# nearby identifier contains secret/key/token, so a bare JS/JSON bkua_/bkct_
+# value keeps the required Secrets + content policy (Buildkite) check green.
+# WAVE CI is Buildkite-only (BUILDKITE_API_TOKEN / BUILDKITE_ADMIN_TOKEN /
+# BUILDKITE_AGENT_TOKEN). Body floor 24 matches Buildkite's own redactor.
+# Docs that only mention the bkua_ / bkct_ prefix must stay OK.
 check BLOCK anthropic-key    'sk-ant-(api|admin)[0-9]{2}-[A-Za-z0-9_-]{20,}'      'Real Anthropic API/admin key'
 check BLOCK github-pat       'github_pat_[A-Za-z0-9_]{30,}'                       'GitHub fine-grained PAT'
 check BLOCK supabase-pat     'sbp_[a-f0-9]{40}'                                   'Supabase personal access token'
+check BLOCK buildkite-token  '\bbk(jat|pat|ua|ct|ar|tr|at|aa|aj|tx|wi|pt|ps)_[A-Za-z0-9_.-]{24,}'  'Buildkite API/agent/cluster token — CI control plane, never publish'
 check BLOCK aws-akid         'AKIA[0-9A-Z]{16}'                                   'AWS access key ID'
 check BLOCK private-key      '-----BEGIN [A-Z ]*PRIVATE KEY-----'                 'Embedded private key material'
 
