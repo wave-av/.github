@@ -111,6 +111,10 @@ fi
 
 # --- Credential formats gitleaks may miss in-context -------------------------
 check BLOCK anthropic-key    'sk-ant-(api|admin)[0-9]{2}-[A-Za-z0-9_-]{20,}'      'Real Anthropic API/admin key'
+# gitleaks 8.30.1 has no tavily rule. generic-api-key only fires when a nearby
+# identifier contains secret/key/token, so bare JS / keyword-less JSON / TVLY=
+# stay green. 20-char body floor keeps docs tvly-YOUR_API_KEY OK.
+check BLOCK tavily-key       'tvly-[A-Za-z0-9_-]{20,}'                            'Tavily API key'
 check BLOCK github-pat       'github_pat_[A-Za-z0-9_]{30,}'                       'GitHub fine-grained PAT'
 check BLOCK supabase-pat     'sbp_[a-f0-9]{40}'                                   'Supabase personal access token'
 check BLOCK aws-akid         'AKIA[0-9A-Z]{16}'                                   'AWS access key ID'
