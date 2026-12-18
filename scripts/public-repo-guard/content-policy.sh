@@ -111,6 +111,10 @@ fi
 
 # --- Credential formats gitleaks may miss in-context -------------------------
 check BLOCK anthropic-key    'sk-ant-(api|admin)[0-9]{2}-[A-Za-z0-9_-]{20,}'      'Real Anthropic API/admin key'
+# gitleaks 8.30.1 has no xai-api-key rule (added after this pin). generic-api-key
+# only fires when a nearby identifier contains secret/key/token, so bare JS /
+# keyword-less JSON / XAI= stay green. 40-char body floor keeps docs "xai-" OK.
+check BLOCK xai-key          'xai-[A-Za-z0-9]{40,}'                               'xAI / Grok API key'
 check BLOCK github-pat       'github_pat_[A-Za-z0-9_]{30,}'                       'GitHub fine-grained PAT'
 check BLOCK supabase-pat     'sbp_[a-f0-9]{40}'                                   'Supabase personal access token'
 check BLOCK aws-akid         'AKIA[0-9A-Z]{16}'                                   'AWS access key ID'
