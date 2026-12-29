@@ -2,7 +2,7 @@ name: release-publish
 
 # WAVE authoring category: RELEASE / PUBLISH. Fires on a version tag and publishes an
 # artifact (GitHub release, package, image). Full standard:
-# wave-av/wave-foundation → rules/workflow-authoring.md
+# WAVE's internal workflow authoring rules
 #
 #   Trigger: push: tags.
 #   Concurrency: cancel-in-progress: FALSE. NEVER interrupt an in-flight publish — a

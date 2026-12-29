@@ -12,7 +12,7 @@ Contract for AI agents working in any wave-av repository. A repo MAY override wi
 
 ## Gates (must be green)
 
-Per the [repo-governance matrix](https://github.com/wave-av/wave-foundation/blob/master/frameworks/repo-governance/governance-matrix.md): secret-scan, lint, typecheck, tests, file-size, CodeRabbit review, CODEOWNERS review. Public repos also: SCA, OpenSSF Scorecard, license/SBOM. Copy must pass the copywriting gate.
+Per the [repo-governance matrix](https://github.com/wave-av/wave-foundation-public/blob/main/frameworks/repo-governance/governance-matrix.md): secret-scan, lint, typecheck, tests, file-size, CodeRabbit review, CODEOWNERS review. Public repos also: SCA, OpenSSF Scorecard, license/SBOM. Copy must pass the copywriting gate.
 
 ## Conventions
 

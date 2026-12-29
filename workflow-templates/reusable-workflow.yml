@@ -1,7 +1,7 @@
 name: reusable-workflow
 
 # WAVE authoring category: REUSABLE (workflow_call). Called by other workflows.
-# Full standard: wave-av/wave-foundation → rules/workflow-authoring.md
+# Full standard: WAVE's internal workflow authoring rules
 #
 #   Trigger: workflow_call: ONLY.
 #   Concurrency: NONE — deliberately. A cancel-in-progress here fires across EVERY
