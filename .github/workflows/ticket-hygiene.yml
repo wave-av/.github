@@ -127,7 +127,7 @@ jobs:
           # followed by an unconditional counter bump, which made "labelled 108 items" and
           # "attempted 108 and every one was rejected" print the same summary line. That is the
           # exact failure this sweep exists to detect, running inside the detector: 108 open
-          # claude-workstation board items were selected for labelling every day and their issue
+          # board items in one repo were selected for labelling every day and their issue
           # timelines carry no `needs-triage` event at all, while the job reported success.
           #
           # $repo/$num are third-party values from the API and are passed ONLY as argv to `gh`,
