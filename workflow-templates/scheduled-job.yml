@@ -1,7 +1,7 @@
 name: scheduled-job
 
 # WAVE authoring category: SCHEDULED / CRON. Runs on a timer. Full standard:
-# wave-av/wave-foundation → rules/workflow-authoring.md
+# WAVE's internal workflow authoring rules
 #
 #   Triggers: schedule (cron) + workflow_dispatch (so you can also run it by hand).
 #   Concurrency: group + cancel-in-progress: true — don't let overlapping runs stack.

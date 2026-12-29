@@ -2,7 +2,7 @@ name: per-commit-gate
 
 # WAVE authoring category: PER-COMMIT GATE (the workhorse — most CI is this one).
 # Runs on every PR commit and on the trunk. Full standard:
-# wave-av/wave-foundation → rules/workflow-authoring.md
+# WAVE's internal workflow authoring rules
 #
 #   Triggers: pull_request + push(branches-ignore gh-readonly-queue/**).
 #     The branches-ignore is LOAD-BEARING on a merge-queue repo: the queue creates
