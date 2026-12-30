@@ -46,5 +46,8 @@ rg --version | head -1
 echo "+++ :mag: gitleaks (secret scan, published tree)"
 gitleaks detect --no-git --source . --config .gitleaks.toml --redact --no-banner --exit-code 1
 
+echo "+++ :mag: content-policy postgres-url selftest"
+bash scripts/public-repo-guard/postgres-url-selftest.sh
+
 echo "+++ :mag: content policy"
 bash scripts/public-repo-guard/content-policy.sh .

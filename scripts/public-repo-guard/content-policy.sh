@@ -113,6 +113,10 @@ fi
 check BLOCK anthropic-key    'sk-ant-(api|admin)[0-9]{2}-[A-Za-z0-9_-]{20,}'      'Real Anthropic API/admin key'
 check BLOCK github-pat       'github_pat_[A-Za-z0-9_]{30,}'                       'GitHub fine-grained PAT'
 check BLOCK supabase-pat     'sbp_[a-f0-9]{40}'                                   'Supabase personal access token'
+# gitleaks 8.30.1 has no postgres-url rule. generic-api-key does not fire on
+# DATABASE_URL (no secret/key/token token) or on a bare JS/JSON URI. Password
+# body floor 16 keeps docs placeholders (password, postgres, changeme) OK.
+check BLOCK postgres-url     'postgres(?:ql)?://[^[:space:]/:]+:[^[:space:]@]{16,}@'  'Postgres/Supabase connection string with embedded password — never publish'
 check BLOCK aws-akid         'AKIA[0-9A-Z]{16}'                                   'AWS access key ID'
 check BLOCK private-key      '-----BEGIN [A-Z ]*PRIVATE KEY-----'                 'Embedded private key material'
 
