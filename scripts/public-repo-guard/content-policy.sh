@@ -113,6 +113,11 @@ fi
 check BLOCK anthropic-key    'sk-ant-(api|admin)[0-9]{2}-[A-Za-z0-9_-]{20,}'      'Real Anthropic API/admin key'
 check BLOCK github-pat       'github_pat_[A-Za-z0-9_]{30,}'                       'GitHub fine-grained PAT'
 check BLOCK supabase-pat     'sbp_[a-f0-9]{40}'                                   'Supabase personal access token'
+# gitleaks 8.30.1 huggingface-access-token is hf_ + exactly 34 letters
+# (no digits). Real user tokens mix digits; bare JS/JSON then miss both
+# halves. generic-api-key only fires when a nearby identifier has
+# secret/key/token. Body floor 34 matches the documented token length.
+check BLOCK huggingface-token 'hf_[A-Za-z0-9]{34,}'                               'Hugging Face user/org access token'
 check BLOCK aws-akid         'AKIA[0-9A-Z]{16}'                                   'AWS access key ID'
 check BLOCK private-key      '-----BEGIN [A-Z ]*PRIVATE KEY-----'                 'Embedded private key material'
 
