@@ -113,6 +113,10 @@ fi
 check BLOCK anthropic-key    'sk-ant-(api|admin)[0-9]{2}-[A-Za-z0-9_-]{20,}'      'Real Anthropic API/admin key'
 check BLOCK github-pat       'github_pat_[A-Za-z0-9_]{30,}'                       'GitHub fine-grained PAT'
 check BLOCK supabase-pat     'sbp_[a-f0-9]{40}'                                   'Supabase personal access token'
+# gitleaks 8.30.1 has no groq/gsk_ rule. generic-api-key only fires when a
+# nearby identifier contains secret/key/token, so a bare JS/JSON gsk_ value
+# keeps both halves green. Body floor 50 matches live Groq user keys.
+check BLOCK groq-api-key     'gsk_[A-Za-z0-9]{50,}'                               'Groq API key'
 check BLOCK aws-akid         'AKIA[0-9A-Z]{16}'                                   'AWS access key ID'
 check BLOCK private-key      '-----BEGIN [A-Z ]*PRIVATE KEY-----'                 'Embedded private key material'
 
